@@ -1,4 +1,7 @@
-let tickets = [];
+let tickets =
+JSON.parse(localStorage.getItem("tickets")) || [];
+
+displayTickets();
 
 document.getElementById("ticketForm").addEventListener("submit", function (e) {
 
@@ -16,7 +19,6 @@ document.getElementById("ticketForm").addEventListener("submit", function (e) {
     const priority =
         document.getElementById("priority").value;
 
-    // Validation
     if (
         employeeName === "" ||
         category === "Select Category" ||
@@ -28,23 +30,17 @@ document.getElementById("ticketForm").addEventListener("submit", function (e) {
     }
 
     const ticket = {
-
         id: "TKT" + Date.now(),
-
         employeeName: employeeName,
-
         category: category,
-
         description: description,
-
         priority: priority,
-
         status: "Open"
-
     };
 
     tickets.push(ticket);
 
+    saveTickets();
     displayTickets();
 
     document.getElementById("ticketForm").reset();
@@ -60,6 +56,16 @@ function displayTickets() {
 
     tickets.forEach((ticket, index) => {
 
+        let priorityClass = "";
+
+        if (ticket.priority === "High") {
+            priorityClass = "priority-high";
+        } else if (ticket.priority === "Medium") {
+            priorityClass = "priority-medium";
+        } else {
+            priorityClass = "priority-low";
+        }
+
         tableBody.innerHTML += `
 
         <tr>
@@ -72,10 +78,11 @@ function displayTickets() {
 
             <td>${ticket.description}</td>
 
-            <td>${ticket.priority}</td>
+            <td class="${priorityClass}">
+                ${ticket.priority}
+            </td>
 
             <td>
-
                 <select onchange="updateStatus(${index}, this.value)">
 
                     <option value="Open"
@@ -94,7 +101,6 @@ function displayTickets() {
                     </option>
 
                 </select>
-
             </td>
 
         </tr>
@@ -107,6 +113,15 @@ function updateStatus(index, status) {
 
     tickets[index].status = status;
 
-    displayTickets();
+    saveTickets();
 
+    displayTickets();
+}
+
+function saveTickets() {
+
+    localStorage.setItem(
+        "tickets",
+        JSON.stringify(tickets)
+    );
 }

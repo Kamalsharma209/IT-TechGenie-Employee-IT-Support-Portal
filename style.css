@@ -2,22 +2,22 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 body {
-    background-color: #f4f4f4;
+    background: #f4f6f9;
     padding: 20px;
 }
 
 .container {
-    width: 80%;
+    max-width: 1200px;
     margin: auto;
 }
 
 header {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 30px;
 }
 
 header h1 {
@@ -25,53 +25,98 @@ header h1 {
     margin-bottom: 10px;
 }
 
+header p {
+    color: #666;
+}
+
 .form-section {
     background: white;
-    padding: 20px;
-    border-radius: 5px;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.form-section h2 {
     margin-bottom: 20px;
 }
 
 label {
     display: block;
-    margin-top: 10px;
+    margin-top: 15px;
     margin-bottom: 5px;
+    font-weight: bold;
 }
 
 input,
 select,
 textarea {
     width: 100%;
-    padding: 8px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
 }
 
 textarea {
-    height: 80px;
+    min-height: 100px;
 }
 
 button {
-    margin-top: 15px;
-    padding: 10px;
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
     background: #0078d4;
     color: white;
     border: none;
+    border-radius: 6px;
     cursor: pointer;
+}
+
+button:hover {
+    background: #005ea6;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
     background: white;
-}
-
-th,
-td {
-    border: 1px solid #ddd;
-    padding: 10px;
-    text-align: left;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
 th {
     background: #0078d4;
     color: white;
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.priority-high {
+    color: red;
+    font-weight: bold;
+}
+
+.priority-medium {
+    color: orange;
+    font-weight: bold;
+}
+
+.priority-low {
+    color: green;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .container {
+        width: 100%;
+    }
 }
