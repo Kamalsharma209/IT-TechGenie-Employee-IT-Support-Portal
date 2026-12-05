@@ -1,0 +1,39 @@
+name: ITTechGenie CI
+
+on:
+  push:
+    branches:
+      - main
+      - bhavana-cicd
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  verify-project:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Display Files
+        run: |
+          pwd
+          ls -la
+
+      - name: Verify HTML File
+        run: |
+          test -f index.html
+
+      - name: Verify CSS File
+        run: |
+          test -f style.css
+
+      - name: Verify JS File
+        run: |
+          test -f script.js
+
+      - name: Success Message
+        run: echo "Pipeline executed successfully"
